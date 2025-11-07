@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+            text-align: center;
+            margin-top: 23px;
+        }
+
+        table {
+            margin: auto;
+        }
+
+        input {
+            border-radius: 15px;
+            font-size: 34px;
+            height: 70px;
+            width: 290px;
+            scroll-behavior: smooth;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        button {
+            border-radius: 22px;
+            background-color: #ffff;
+            width: 60px;
+            height: 50px;
+            margin: 6px;
+            font-size: larger;
+            font-weight: bolder;
+            cursor: pointer;
+        }
+
+        .calculator {
+            background-color: #161616;
+            padding: 25px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Calculator</h1>
+        <div class="calculator">
+            <input type="text" id="display" readonly>
+            <table>
+                <tr>
+                    <td><button class="btn">AC</button></td>
+                    <td><button class="btn">DEL</button></td>
+                    <td><button class="btn">%</button></td>
+                    <td><button class="btn">/</button></td>
+                </tr>
+                <tr>
+                    <td><button class="btn">7</button></td>
+                    <td><button class="btn">8</button></td>
+                    <td><button class="btn">9</button></td>
+                    <td><button class="btn">*</button></td>
+                </tr>
+                <tr>
+                    <td><button class="btn">4</button></td>
+                    <td><button class="btn">5</button></td>
+                    <td><button class="btn">6</button></td>
+                    <td><button class="btn">-</button></td>
+                </tr>
+                <tr>
+                    <td><button class="btn">1</button></td>
+                    <td><button class="btn">2</button></td>
+                    <td><button class="btn">3</button></td>
+                    <td><button class="btn">+</button></td>
+                </tr>
+                <tr>
+                    <td><button class="btn">00</button></td>
+                    <td><button class="btn">.</button></td>
+                    <td><button class="btn">0</button></td>
+                    <td><button class="btn">=</button></td>
+                </tr>
+
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById("display");
+        let memory = 0;
+
+        function handleInput(value) {
+            if (value === "AC") {
+                display.value = "";
+            }
+            else if (value === "DEL") {
+                display.value = display.value.slice(0, -1);
+            }
+            else if (value === "=") {
+                try {
+                    display.value = eval(display.value);
+                } catch {
+                    display.value = "Error";
+                }
+            }
+            else {
+                display.value += value;
+            }
+        }
+
+        let buttons = document.querySelectorAll(".btn");
+        buttons.forEach(btn => {
+            btn.addEventListener("click", function () {
+                handleInput(this.innerText);
+            });
+        });
+
+        document.addEventListener("keydown", function (event) {
+            let key = event.key;
+
+            if (!isNaN(key) || key === "." || key === "+" || key === "-" || key === "*" || key === "/" || key === "%") {
+                handleInput(key);
+            }
+            else if (key === "Enter" || key === "=") {
+                handleInput("=");
+            }
+            else if (key === "Backspace") {
+                handleInput("DEL");
+            }
+            else if (key === "Escape") {
+                handleInput("AC");
+            }
+        });
+    </script>
+</body>
+
+</html>
